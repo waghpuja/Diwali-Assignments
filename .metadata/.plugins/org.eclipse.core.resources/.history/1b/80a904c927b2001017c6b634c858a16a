@@ -1,0 +1,15 @@
+//1. Addition of two numbers 
+//o Input: a, b 
+//o Output: a + b
+
+package assignments;
+import java.util.Scanner;
+
+public class Addition {
+
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		
+	}
+
+}

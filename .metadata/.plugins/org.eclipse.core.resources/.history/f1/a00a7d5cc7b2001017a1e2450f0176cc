@@ -1,0 +1,6 @@
+package com.demo.test;
+
+public class TestEmployee {
+	Scanner sc = new Scanner(System.in);
+	EmployeeService eservice = new EmployeeServiceImpl();
+}

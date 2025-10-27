@@ -1,0 +1,14 @@
+package com.demo.dao;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import com.demo.beans.Employee;
+
+public class EmployeeDaoImpl implements EmployeeDao{
+	static List <Employee> elist;
+	static {
+		elist = new ArrayList<>();
+	}
+	
+}

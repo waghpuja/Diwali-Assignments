@@ -1,0 +1,71 @@
+package com.demo.dao;
+
+import com.demo.beans.Employee;
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class EmployeeDAOImpl implements EmployeeDAO {
+    private final List<Employee> storage;
+
+    public EmployeeDAOImpl() {
+        storage = new ArrayList<>();
+    }
+
+    @Override
+    public boolean add(Employee e) {
+        // Avoid duplicate empID
+        for (Employee emp : storage) {
+            if (emp.getEmpID() == e.getEmpID()) {
+                return false; // duplicate ID not allowed
+            }
+        }
+        storage.add(e);
+        return true;
+    }
+
+    @Override
+    public boolean removeById(int empId) {
+        return storage.removeIf(emp -> emp.getEmpID() == empId);
+    }
+
+    @Override
+    public List<Employee> getAll() {
+        // return a copy to avoid exposing internal list
+        return new ArrayList<>(storage);
+    }
+
+    @Override
+    public List<Employee> getAllSorted() {
+        List<Employee> copy = new ArrayList<>(storage);
+        Collections.sort(copy);
+        return copy;
+    }
+
+    @Override
+    public List<Employee> findByName(String name) {
+        List<Employee> result = new ArrayList<>();
+        if (name == null) return result;
+        String lower = name.toLowerCase();
+        for (Employee emp : storage) {
+            if (emp.getEmpName() != null && emp.getEmpName().toLowerCase().contains(lower)) {
+                result.add(emp);
+            }
+        }
+        return result;
+    }
+
+    @Override
+    public void saveToFile(String filename) throws IOException {
+        // simple text file writing; each employee on a new line using toString()
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(filename))) {
+            for (Employee emp : storage) {
+                bw.write(emp.toString());
+                bw.newLine();
+            }
+        }
+    }
+}

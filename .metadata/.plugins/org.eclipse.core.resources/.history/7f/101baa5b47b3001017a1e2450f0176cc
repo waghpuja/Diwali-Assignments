@@ -1,0 +1,52 @@
+package com.demo.service;
+
+import com.demo.beans.Employee;
+import com.demo.dao.EmployeeDAO;
+import com.demo.dao.EmployeeDAOImpl;
+
+import java.io.IOException;
+import java.util.List;
+
+public class EmployeeServiceImpl implements EmployeeService {
+    private final EmployeeDAO dao;
+
+    // default constructor uses EmployeeDAOImpl; can be swapped for testing
+    public EmployeeServiceImpl() {
+        this.dao = new EmployeeDAOImpl();
+    }
+
+    // alternative constructor injection
+    public EmployeeServiceImpl(EmployeeDAO dao) {
+        this.dao = dao;
+    }
+
+    @Override
+    public boolean addEmployee(Employee e) {
+        return dao.add(e);
+    }
+
+    @Override
+    public boolean removeEmployeeById(int empId) {
+        return dao.removeById(empId);
+    }
+
+    @Override
+    public List<Employee> listAllEmployees() {
+        return dao.getAll();
+    }
+
+    @Override
+    public List<Employee> listAllEmployeesSorted() {
+        return dao.getAllSorted();
+    }
+
+    @Override
+    public List<Employee> findEmployeesByName(String name) {
+        return dao.findByName(name);
+    }
+
+    @Override
+    public void saveEmployeesToFile(String filename) throws IOException {
+        dao.saveToFile(filename);
+    }
+}

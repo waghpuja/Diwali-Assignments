@@ -1,0 +1,8 @@
+package com.demo.service;
+
+public class employeeServiceImpl implements EmployeeService {
+	private EmployeeDao edao;
+	public EmplloyeeServiceImpl() {
+		edao = new EmployeeDaoImpl();
+	}
+}

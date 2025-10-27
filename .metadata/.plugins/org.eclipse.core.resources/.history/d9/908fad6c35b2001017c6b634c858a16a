@@ -1,0 +1,14 @@
+//Coding Challenges 
+//3. You are given an array of size n that contains distinct numbers from 0 to n. Your 
+//task is to find the one number that is missing from the array. 
+
+package assignments;
+
+public class Challange3 {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

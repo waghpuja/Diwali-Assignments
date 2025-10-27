@@ -1,0 +1,10 @@
+package com.demo.test;
+
+import java.util.Scanner;
+
+import com.demo.service.EmployeeService;
+
+public class TestEmployee {
+	Scanner sc = new Scanner(System.in);
+	EmployeeService eservice = new EmployeeServiceImpl();
+}

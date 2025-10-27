@@ -1,0 +1,14 @@
+//4. Check if a number is an Armstrong number 
+//o Input: Integer n 
+//o Output: True if sum of digits raised to power equals number 
+
+package assignments;
+
+public class Armstrong {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}

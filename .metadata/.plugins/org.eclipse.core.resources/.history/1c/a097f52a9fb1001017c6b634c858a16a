@@ -1,0 +1,25 @@
+//2. Sum of first n odd numbers 
+//o Input: Integer n 
+//o Output: Sum of first n odd numbers
+
+// or sum=n*n
+
+package assignments;
+
+import java.util.Scanner;
+
+public class SumOddNumbers {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.print("Enter n: ");
+        int n = sc.nextInt();
+
+        int sum = 0;
+        for (int i = 1; i <= n; i++) {
+            sum += 2 * i - 1; // ith odd number
+        }
+
+        System.out.println("Sum of first " + n + " odd numbers: " + sum);
+        sc.close();
+    }
+}

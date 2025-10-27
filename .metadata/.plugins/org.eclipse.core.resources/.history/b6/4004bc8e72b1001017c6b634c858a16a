@@ -1,0 +1,14 @@
+//3. Calculate factorial of a number 
+//o Input: Integer n 
+//o Output: n! (e.g., 5! = 120) 
+
+package AssignmentD1;
+
+public class Factorial {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+
+	}
+
+}
